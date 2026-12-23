@@ -1,28 +1,22 @@
 import 'package:flutter/material.dart';
+import 'core/theme/app_theme.dart';
+import 'core/routing/app_router.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const BookBorrowingApp());
 }
 
-class MyApp extends StatelessWidget{
+class BookBorrowingApp extends StatelessWidget {
+  const BookBorrowingApp({super.key});
+
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(title: Text("title")),
-        body:Card(
-        color:Colors.red,
-        child: ListTile( 
-          leading: Text("1"),
-          onTap: (){
-            print("on tap");
-          },
-          title: Text("basheer"),
-          subtitle: Text("age 20"),
-          trailing: Text("2006"),
-        )
-          )
-        )  
-      );
+      title: 'Book Borrowing App',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.lightTheme,
+      initialRoute: AppRoutes.login,
+      onGenerateRoute: AppRouter.onGenerateRoute,
+    );
   }
 }
