@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
-import 'features/catalog/screens/home_screen.dart';
+import 'core/routing/app_router.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const BookBorrowingApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class BookBorrowingApp extends StatelessWidget {
+  const BookBorrowingApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Book Borrowing App',
       debugShowCheckedModeBanner: false,
-      title: 'مكتبتي',
       theme: AppTheme.lightTheme,
-      home: const HomeScreen(),
+      initialRoute: AppRoutes.login,
+      onGenerateRoute: AppRouter.onGenerateRoute,
     );
   }
 }
