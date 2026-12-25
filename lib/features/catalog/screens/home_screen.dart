@@ -1,0 +1,223 @@
+import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
+import '../data/mock_books.dart';
+import '../models/book_model.dart';
+import '../widgets/book_card.dart';
+import 'book_details_screen.dart';
+import 'favorites_screen.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  String _selectedCategory = 'الكل';
+  String _searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
+
+  List<BookModel> get _filteredBooks {
+    return mockBooks.where((book) {
+      final matchesCategory =
+          _selectedCategory == 'الكل' || book.category == _selectedCategory;
+      final q = _searchQuery.trim().toLowerCase();
+      final matchesSearch =
+          q.isEmpty ||
+          book.title.toLowerCase().contains(q) ||
+          book.author.toLowerCase().contains(q) ||
+          book.category.toLowerCase().contains(q);
+      return matchesCategory && matchesSearch;
+    }).toList();
+  }
+
+  void _toggleFavorite(BookModel book) {
+    setState(() {
+      book.isFavorite = !book.isFavorite;
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final books = _filteredBooks;
+
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Row(
+            children: [
+              Icon(Icons.menu_book, color: AppTheme.primaryGreen),
+              SizedBox(width: 8),
+              Text('مكتبتي', style: TextStyle(fontWeight: FontWeight.bold)),
+            ],
+          ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.favorite_outline),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => FavoritesScreen(
+                      allBooks: mockBooks,
+                      onToggleFavorite: _toggleFavorite,
+                    ),
+                  ),
+                ).then((_) => setState(() {}));
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.notifications_none),
+              onPressed: () {
+                // يتم ربطها بشاشة الإشعارات التي ينجزها الشخص الأول
+              },
+            ),
+          ],
+        ),
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // شريط البحث
+              TextField(
+                controller: _searchController,
+                onChanged: (value) => setState(() => _searchQuery = value),
+                decoration: InputDecoration(
+                  hintText: 'ابحث عن كتاب، مؤلف، أو تصنيف...',
+                  prefixIcon: const Icon(
+                    Icons.search,
+                    color: AppTheme.textGrey,
+                  ),
+                  suffixIcon: _searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() => _searchQuery = '');
+                          },
+                        )
+                      : null,
+                  filled: true,
+                  fillColor: AppTheme.cardWhite,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+
+              // شريط التصنيفات الأفقي
+              SizedBox(
+                height: 40,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: mockCategories.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 8),
+                  itemBuilder: (context, index) {
+                    final category = mockCategories[index];
+                    final isSelected = category == _selectedCategory;
+                    return ChoiceChip(
+                      label: Text(
+                        category,
+                        style: TextStyle(
+                          color: isSelected ? Colors.white : AppTheme.textDark,
+                          fontWeight: isSelected
+                              ? FontWeight.bold
+                              : FontWeight.normal,
+                        ),
+                      ),
+                      selected: isSelected,
+                      selectedColor: AppTheme.primaryGreen,
+                      backgroundColor: AppTheme.cardWhite,
+                      onSelected: (_) =>
+                          setState(() => _selectedCategory = category),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // عنوان القسم
+              const Text(
+                'الكتب المتاحة للاستعارة',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textDark,
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // شبكة الكتب
+              Expanded(
+                child: books.isEmpty
+                    ? const Center(
+                        child: Text(
+                          'لا توجد كتب مطابقة للبحث حالياً',
+                          style: TextStyle(
+                            color: AppTheme.textGrey,
+                            fontSize: 15,
+                          ),
+                        ),
+                      )
+                    : GridView.builder(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              childAspectRatio: 0.62,
+                              crossAxisSpacing: 12,
+                              mainAxisSpacing: 12,
+                            ),
+                        itemCount: books.length,
+                        itemBuilder: (context, index) {
+                          final book = books[index];
+                          return BookCard(
+                            book: book,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => BookDetailsScreen(
+                                    book: book,
+                                    onToggleFavorite: () =>
+                                        _toggleFavorite(book),
+                                  ),
+                                ),
+                              ).then((_) => setState(() {}));
+                            },
+                            onBorrow: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'تمت إضافة "${book.title}" إلى سلة الاستعارة',
+                                  ),
+                                ),
+                              );
+                            },
+                            onToggleFavorite: () => _toggleFavorite(book),
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
