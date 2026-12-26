@@ -52,7 +52,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                     book.coverUrl,
                     height: 260,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
+                    errorBuilder: (_, _, _) => Container(
                       height: 260,
                       width: 180,
                       color: Colors.grey.shade200,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../data/auth_models.dart';
-import '../data/mock_auth_repository.dart';
 import '../providers/auth_provider.dart';
 import 'login_screen.dart';
 import '../data/api_auth_repository.dart';
@@ -15,7 +14,7 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
- final _authProvider = AuthProvider(ApiAuthRepository(baseUrl: 'http://127.0.0.1:8000'));
+final _authProvider = AuthProvider(ApiAuthRepository(baseUrl: 'http://127.0.0.1:8000'));
   bool _isLoggingOut = false;
 
   @override

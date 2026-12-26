@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import '../data/mock_auth_repository.dart';
 import '../providers/auth_provider.dart';
-import 'profile_screen.dart';
 import 'verify_otp_screen.dart';
 import '../data/api_auth_repository.dart';
+import '../data/mock_auth_repository.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -16,7 +15,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _authProvider = AuthProvider(ApiAuthRepository(baseUrl: 'http://127.0.0.1:8000'));
+  final _authProvider = AuthProvider(MockAuthRepository());
 
 
   @override

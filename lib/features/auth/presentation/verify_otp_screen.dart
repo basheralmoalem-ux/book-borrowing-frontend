@@ -40,11 +40,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
     if (!mounted) return;
     setState(() => _isVerifying = false);
 
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => ProfileScreen(user: widget.user)),
-      (route) => false,
-    );
+  Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
   }
 
   @override
