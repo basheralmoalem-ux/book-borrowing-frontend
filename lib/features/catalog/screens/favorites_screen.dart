@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_theme.dart';
 import '../models/book_model.dart';
 import '../widgets/book_card.dart';
 import 'book_details_screen.dart';
@@ -31,7 +30,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             ? const Center(
                 child: Text(
                   'قائمة المفضلة فارغة حالياً',
-                  style: TextStyle(fontSize: 16, color: AppTheme.textGrey),
+                  style: TextStyle(fontSize: 16, color: Colors.grey),
                 ),
               )
             : Padding(

@@ -30,7 +30,9 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
             IconButton(
               icon: Icon(
                 book.isFavorite ? Icons.favorite : Icons.favorite_border,
-                color: book.isFavorite ? Colors.red : AppTheme.primaryGreen,
+                color: book.isFavorite
+                    ? Colors.red
+                    : Theme.of(context).colorScheme.primary,
               ),
               onPressed: () {
                 widget.onToggleFavorite();
@@ -55,10 +57,10 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                       height: 260,
                       width: 180,
                       color: Colors.grey.shade200,
-                      child: const Icon(
+                      child: Icon(
                         Icons.book,
                         size: 70,
-                        color: AppTheme.primaryGreen,
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                     ),
                   ),
@@ -67,16 +69,16 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
               const SizedBox(height: 20),
               Text(
                 book.title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: AppTheme.textDark,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 'المؤلف: ${book.author}  •  التصنيف: ${book.category}',
-                style: const TextStyle(fontSize: 14, color: AppTheme.textGrey),
+                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
               ),
               const SizedBox(height: 16),
               Row(
@@ -84,10 +86,10 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                 children: [
                   Text(
                     'السعر: ${book.price} \$',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: AppTheme.primaryGreen,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                   Container(
@@ -97,8 +99,8 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                     ),
                     decoration: BoxDecoration(
                       color: book.isAvailable
-                          ? AppTheme.primaryGreen
-                          : AppTheme.accentGold,
+                          ? Theme.of(context).colorScheme.primary
+                          : Theme.of(context).colorScheme.secondary,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
@@ -119,16 +121,16 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: AppTheme.textDark,
+                  color: Colors.black,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 book.description,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   height: 1.6,
-                  color: AppTheme.textDark,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 30),
@@ -148,7 +150,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                         }
                       : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primaryGreen,
+                    backgroundColor: Theme.of(context).colorScheme.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),

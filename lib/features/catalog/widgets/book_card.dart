@@ -22,7 +22,7 @@ class BookCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: AppTheme.cardWhite,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -53,7 +53,7 @@ class BookCard extends StatelessWidget {
                           child: Icon(
                             Icons.book,
                             size: 40,
-                            color: AppTheme.primaryGreen,
+                            color: Colors.green,
                           ),
                         ),
                       ),
@@ -69,8 +69,8 @@ class BookCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: book.isAvailable
-                            ? AppTheme.primaryGreen
-                            : AppTheme.accentGold,
+                          ? Colors.green
+                          : Theme.of(context).primaryColor,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -98,7 +98,7 @@ class BookCard extends StatelessWidget {
                           size: 16,
                           color: book.isFavorite
                               ? Colors.red
-                              : AppTheme.textGrey,
+                              : Colors.grey,
                         ),
                       ),
                     ),
@@ -114,26 +114,26 @@ class BookCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
-                color: AppTheme.textDark,
+                color: Colors.black,
               ),
             ),
             Text(
               book.author,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 12, color: AppTheme.textGrey),
+              style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
             const SizedBox(height: 4),
             Row(
               children: [
-                const Icon(Icons.star, color: AppTheme.accentGold, size: 15),
+                Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
                 const SizedBox(width: 3),
                 Text(
                   book.rating.toString(),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: AppTheme.textDark,
+                    color: Colors.black,
                   ),
                 ),
               ],
@@ -145,7 +145,7 @@ class BookCard extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: book.isAvailable ? onBorrow : null,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.primaryGreen,
+                  backgroundColor: Colors.green,
                   disabledBackgroundColor: Colors.grey.shade300,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
