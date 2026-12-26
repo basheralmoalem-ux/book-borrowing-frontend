@@ -5,6 +5,7 @@ import '../widgets/book_card.dart';
 import 'book_details_screen.dart';
 import 'favorites_screen.dart';
 import 'categories_screen.dart';
+import '../../orders/presentation/screens/cart_checkout_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -61,6 +62,19 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           actions: [
             IconButton(
+              tooltip: 'السلة وإتمام الطلب',
+              icon: const Icon(Icons.shopping_cart_checkout),
+              onPressed: () {
+              Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const CartCheckoutScreen(),
+              ),
+            );
+          },
+        ),
+
+
            IconButton(
               icon: const Icon(Icons.category_outlined),
               tooltip: 'التصنيفات',
@@ -95,7 +109,6 @@ class _HomeScreenState extends State<HomeScreen> {
          */
           ],
         ),
-        body: Padding(
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(

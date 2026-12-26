@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_theme.dart';
 import '../data/mock_books.dart';
 import '../models/book_model.dart';
 import '../widgets/book_card.dart';
@@ -60,7 +59,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('تم إرسال طلب استعارة كتاب "${book.title}"'),
-        backgroundColor: AppTheme.primaryGreen,
+        backgroundColor: Colors.green,
         duration: const Duration(seconds: 2),
       ),
     );
@@ -96,7 +95,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   return ChoiceChip(
                     label: Text('$category ($count)'),
                     selected: isSelected,
-                    selectedColor: AppTheme.primaryGreen,
+                    selectedColor: Colors.green,
                     labelStyle: TextStyle(
                       color: isSelected ? Colors.white : Colors.black87,
                       fontWeight: FontWeight.w600,
