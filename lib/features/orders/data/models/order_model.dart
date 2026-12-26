@@ -1,4 +1,4 @@
-﻿import 'cart_item_model.dart';
+import 'cart_item_model.dart';
 
 // represents the lifecycle state of an order
 // while mapping "shipped" to the backends "sent" status contract 
@@ -74,7 +74,7 @@ class OrderModel {
 
     return OrderModel(
       id: (source['id'] ?? '').toString(),
-      userId: rawUserId == null ? null : rawUserId.toString(),
+      userId: rawUserId?.toString(),
       status: OrderStatus.fromString(source['status']?.toString()),
       paymentMethod: (source['payment_method'] ?? '').toString(),
       location: (source['location'] ?? '').toString(),

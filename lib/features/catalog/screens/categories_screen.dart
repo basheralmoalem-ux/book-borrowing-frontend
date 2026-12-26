@@ -86,7 +86,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 ),
                 scrollDirection: Axis.horizontal,
                 itemCount: _allCategories.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   final category = _allCategories[index];
                   final isSelected = category == _selectedCategory;
