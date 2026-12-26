@@ -20,23 +20,29 @@ class AsyncStateView extends StatelessWidget {
     if (isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (errorMessage != null) {
+
+    final message = errorMessage?.trim();
+    if (message != null && message.isNotEmpty) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(errorMessage!, textAlign: TextAlign.center),
+              Text(message, textAlign: TextAlign.center),
               if (onRetry != null) ...[
                 const SizedBox(height: 12),
-                CustomButton(label: 'إعادة المحاولة', onPressed: onRetry),
+                CustomButton(
+                  label: 'إعادة المحاولة',
+                  onPressed: onRetry!,
+                ),
               ],
             ],
           ),
         ),
       );
     }
+
     return child;
   }
 }
