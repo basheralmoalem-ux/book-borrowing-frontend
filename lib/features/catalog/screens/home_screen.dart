@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_theme.dart';
 import '../data/mock_books.dart';
 import '../models/book_model.dart';
 import '../widgets/book_card.dart';
 import 'book_details_screen.dart';
 import 'favorites_screen.dart';
 import 'categories_screen.dart';
+import '../../orders/presentation/screens/cart_checkout_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -55,13 +55,26 @@ class _HomeScreenState extends State<HomeScreen> {
         appBar: AppBar(
           title: const Row(
             children: [
-              Icon(Icons.menu_book, color: AppTheme.primaryGreen),
+              Icon(Icons.menu_book, color: Colors.green),
               SizedBox(width: 8),
               Text('مكتبتي', style: TextStyle(fontWeight: FontWeight.bold)),
             ],
           ),
           actions: [
             IconButton(
+              tooltip: 'السلة وإتمام الطلب',
+              icon: const Icon(Icons.shopping_cart_checkout),
+              onPressed: () {
+              Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const CartCheckoutScreen(),
+              ),
+            );
+          },
+        ),
+
+
            IconButton(
               icon: const Icon(Icons.category_outlined),
               tooltip: 'التصنيفات',
@@ -97,7 +110,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         body: Padding(
-        body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,7 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   hintText: 'ابحث عن كتاب، مؤلف، أو تصنيف...',
                   prefixIcon: const Icon(
                     Icons.search,
-                    color: AppTheme.textGrey,
+                    color: Colors.grey,
                   ),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
@@ -122,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         )
                       : null,
                   filled: true,
-                  fillColor: AppTheme.cardWhite,
+                  fillColor: Theme.of(context).cardColor,
                   contentPadding: const EdgeInsets.symmetric(vertical: 0),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -150,15 +162,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       label: Text(
                         category,
                         style: TextStyle(
-                          color: isSelected ? Colors.white : AppTheme.textDark,
+                          color: isSelected ? Colors.white : Colors.black,
                           fontWeight: isSelected
                               ? FontWeight.bold
                               : FontWeight.normal,
                         ),
                       ),
                       selected: isSelected,
-                      selectedColor: AppTheme.primaryGreen,
-                      backgroundColor: AppTheme.cardWhite,
+                      selectedColor: Colors.green,
+                      backgroundColor: Theme.of(context).cardColor,
                       onSelected: (_) =>
                           setState(() => _selectedCategory = category),
                     );
@@ -173,7 +185,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: AppTheme.textDark,
+                  color: Colors.black,
                 ),
               ),
               const SizedBox(height: 12),
@@ -185,7 +197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Text(
                           'لا توجد كتب مطابقة للبحث حالياً',
                           style: TextStyle(
-                            color: AppTheme.textGrey,
+                            color: Colors.grey,
                             fontSize: 15,
                           ),
                         ),
@@ -194,9 +206,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
-                              childAspectRatio: 0.62,
-                              crossAxisSpacing: 12,
-                              mainAxisSpacing: 12,
+                              childAspectRatio: 0.8,
+                              crossAxisSpacing: 6,
+                              mainAxisSpacing: 6,
                             ),
                         itemCount: books.length,
                         itemBuilder: (context, index) {
