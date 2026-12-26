@@ -37,16 +37,33 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
   late List<Map<String, dynamic>> _mockOrders;
   Timer? _autoProgressTimer;
 
-  @override
-  void initState() {
-    super.initState();
-    _mockOrders = widget.initialMockOrders != null
-        ? widget.initialMockOrders!
-            .map((Map<String, dynamic> o) => _cloneOrder(o))
-            .toList()
-        : _defaultMockOrders();
-    _startAutoProgressTimer();
+	@override
+void initState() {
+  super.initState();
+  final List<Map<String, dynamic>> defaults = _defaultMockOrders();
+
+  if (widget.initialMockOrders != null) {
+    final List<Map<String, dynamic>> passed = widget.initialMockOrders!
+        .map((Map<String, dynamic> o) => _cloneOrder(o))
+        .toList();
+    final Set<String> passedIds = passed
+        .map((Map<String, dynamic> o) => (o['id'] ?? '').toString())
+        .toSet();
+
+    _mockOrders = <Map<String, dynamic>>[
+      ...passed,
+      ...defaults.where(
+        (Map<String, dynamic> o) =>
+            !passedIds.contains((o['id'] ?? '').toString()),
+      ),
+    ];
+  } else {
+    _mockOrders = defaults;
   }
+
+  _startAutoProgressTimer();
+}
+
 
   @override
   void dispose() {
