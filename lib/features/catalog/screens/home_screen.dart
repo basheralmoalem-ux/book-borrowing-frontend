@@ -61,6 +61,18 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           actions: [
             IconButton(
+           IconButton(
+              icon: const Icon(Icons.category_outlined),
+              tooltip: 'التصنيفات',
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CategoriesScreen()),
+                );
+              },
+            ),
+
+            IconButton(
               icon: const Icon(Icons.favorite_outline),
               onPressed: () {
                 Navigator.push(
@@ -74,14 +86,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 ).then((_) => setState(() {}));
               },
             ),
-            IconButton(
+
+            /*     IconButton(
               icon: const Icon(Icons.notifications_none),
               onPressed: () {
-                // يتم ربطها بشاشة الإشعارات التي ينجزها الشخص الأول
-              },
+                },
             ),
+         */
           ],
         ),
+        body: Padding(
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
