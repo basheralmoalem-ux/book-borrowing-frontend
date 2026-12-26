@@ -5,6 +5,7 @@ import '../models/book_model.dart';
 import '../widgets/book_card.dart';
 import 'book_details_screen.dart';
 import 'favorites_screen.dart';
+import 'categories_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
