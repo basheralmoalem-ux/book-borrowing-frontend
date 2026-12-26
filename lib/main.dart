@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart';
-import 'core/theme/app_theme.dart';
-import 'core/routing/app_router.dart';
+
+import 'package:basheer_flutter_my_first_app/core/theme/app_theme.dart';
+import 'features/catalog/screens/home_screen.dart';
+import 'package:basheer_flutter_my_first_app/features/orders/presentation/screens/cart_checkout_screen.dart';
+import 'package:basheer_flutter_my_first_app/features/orders/presentation/screens/my_orders_screen.dart';
 
 void main() {
-  runApp(const BookBorrowingApp());
+  runApp(const LibraryNavigationApp());
 }
 
-class BookBorrowingApp extends StatelessWidget {
-  const BookBorrowingApp({super.key});
+class LibraryNavigationApp extends StatelessWidget {
+  const LibraryNavigationApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Book Borrowing App',
       debugShowCheckedModeBanner: false,
+      title: 'Basheer Library',
       theme: AppTheme.lightTheme,
-      initialRoute: AppRoutes.login,
-      onGenerateRoute: AppRouter.onGenerateRoute,
+      home: const HomeScreen(),
+      routes: <String, WidgetBuilder>{
+        '/home': (_) => const HomeScreen(),
+        '/cart': (_) => const CartCheckoutScreen(),
+        '/my-orders': (_) => const MyOrdersScreen(),
+      },
     );
   }
 }
