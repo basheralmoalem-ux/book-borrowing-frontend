@@ -163,6 +163,15 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('تم إنشاء الطلب التجريبي #${mockOrder['id']}')),
     );
+
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => MyOrdersScreen(
+          initialMockOrders: <Map<String, dynamic>>[mockOrder],
+        ),
+      ),
+    );
   }
 
   @override
