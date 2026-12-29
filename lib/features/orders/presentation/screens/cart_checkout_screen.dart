@@ -315,7 +315,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: theme.cardColor,
-                  labelText: 'Location',
+                  labelText: 'الموقع',
                   prefixIcon: const Icon(Icons.location_on_outlined),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
